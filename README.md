@@ -30,18 +30,18 @@ Use Node.js 22+ and Microsoft Edge on Windows (or compatible Chromium by setting
 
 This launches a hidden browser with a temporary profile inside this project and removes it afterward. Checks cover formula reference points, Stokes norm, polarization classification, live UI, language toggle, full six-question tutorial, responsive mobile layout, browser exceptions and external resource requests.
 
-Test run: **LIGHTLAB_PASS 33 checks** (Edge headless, Node 24.24.0, 2026-12-26). See screenshots in demo/. Tests did not attempt a real mouse/touch device or a non-Chromium browser.
+Test run: **LIGHTLAB_PASS 33 checks** (Edge headless, Node 24.24.0, 2026-12-26). The demo images and short video are delivered separately. Tests did not attempt a real mouse/touch device or a non-Chromium browser.
 
 ## Directory
 
 - index.html — complete standalone application; all JS, CSS, translations and original SVG graphics included.
 - test.mjs — deterministic formula and hidden-browser interaction tests.
-- demo/ — screenshots and LightLab-live-demo.webm: a 38-second silent captioned demonstration assembled from 48 actual browser-rendered interaction frames.
+- Demo video — a 38-second silent captioned demonstration assembled from 48 actual browser-rendered interaction frames, delivered separately.
 - make-demo.mjs — optional reproducible hidden-browser demo capture script.
-- SUBMISSION.md — candidate project description and disclosure for a student hackathon; review eligibility/entry requirements before submitting.
+
 
 ## Credits and privacy
 
 Original code, design, diagrams and educational text were generated with ChatGPT assistance in this project beginning December 26, 2026. No third-party code, images, music, external libraries, APIs or network resources are used by the application. No real learner information is stored or sent. Challenge progress is in memory and resets on reload.
 
-This local project has not been submitted, published, licensed or represented as winning any competition.
+This is an original student hackathon prototype. Repository publication is separate from actual competition submission; no award is claimed.
