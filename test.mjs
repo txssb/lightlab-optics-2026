@@ -6,19 +6,21 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 const root=dirname(fileURLToPath(import.meta.url));
 const profile=resolve(root,".test-browser");
-const shots=resolve(root,"demo");
-mkdirSync(shots,{recursive:true});
+const review=process.argv.includes("--review");
+const shots=review?join(profile,"shots"):resolve(root,"demo");
 const edge=process.env.EDGE_PATH || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 assert(existsSync(edge),"Edge executable not found; set EDGE_PATH");
 assert(profile.startsWith(root+sep),"Profile is outside project");
 assert(!existsSync(profile),"Existing test profile: clean it manually once browser has stopped");
 mkdirSync(profile);
+mkdirSync(shots,{recursive:true});
 let count=0;
 const pass=(name)=>{count++;console.log("PASS "+name)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let browser,ws;
 try {
- browser=spawn(edge,["--headless=new","--disable-gpu","--no-first-run","--no-default-browser-check","--disable-default-apps","--disable-background-networking","--disable-sync","--disable-component-update","--disable-features=msEdgeSidebarV2","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1440,1100","about:blank"],{windowsHide:true,stdio:"ignore"});
+ const offline=review?["--host-resolver-rules=MAP * ~NOTFOUND","--proxy-server=http://127.0.0.1:9","--disable-quic","--disable-breakpad"]:[];
+ browser=spawn(edge,["--headless=new",...offline,"--disable-gpu","--no-first-run","--no-default-browser-check","--disable-default-apps","--disable-background-networking","--disable-sync","--disable-component-update","--disable-features=msEdgeSidebarV2","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1440,1100","about:blank"],{windowsHide:true,stdio:"ignore"});
  const portFile=join(profile,"DevToolsActivePort");
  for(let i=0;i<100&&!existsSync(portFile);i++)await wait(200);
  assert(existsSync(portFile),"Edge did not start DevTools");
@@ -36,6 +38,7 @@ try {
  const near=async(expression,expected,name)=>{assert(Math.abs((await evaluate(expression))-expected)<1e-10,name);pass(name)};
  const click=async(selector)=>evaluate("document.querySelector("+JSON.stringify(selector)+").click()");
  await call("Page.enable");await call("Runtime.enable");await call("Network.enable");
+ if(review)await call("Network.setBlockedURLs",{urls:["http://*","https://*","ws://*","wss://*"]});
  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
  await call("Page.navigate",{url:pathToFileURL(join(root,"index.html")).href});await wait(500);
  await eq("document.readyState","complete","offline page loads");
@@ -85,6 +88,7 @@ try {
  assert(!requests.some(x=>/^https?:/i.test(x)),"External network resource detected");
  pass("no external network resource requests from application");
  console.log("LIGHTLAB_PASS "+count+" checks");
+ if(review)await (await import("./ultra-test.mjs")).review({evaluate,call,click,exceptions,requests});
 }finally{
  if(ws)ws.close();
  if(browser){browser.kill();for(let i=0;i<20&&browser.exitCode===null;i++)await wait(100)}

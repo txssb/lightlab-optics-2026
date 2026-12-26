@@ -18,24 +18,31 @@ Six guided prediction questions reveal the physical explanation only after the c
 
 - Ideal linear polarizers; unpolarized source normalized to I0 = 1.
 - Malus: already-polarized input transforms as Iout = Iin cos²(theta). Thus the detector intensity for unpolarized source and two ideal polarizers is I0/2 × cos²(theta).
-- Crossed three-element configuration: I0/2 × cos²(phi) × sin²(phi). The maximum is I0/8 when phi = 45° modulo 90°. No energy is created by adding a polarizer.
-- Lossless, monochromatic wave plate: Ex = cos(alpha) cos(omega t), Ey = sin(alpha) cos(omega t + delta). Delta = 2pi (n_slow - n_fast)L/lambda (the sign of phase depends on the time convention). The diagram shows the polarization ellipse, not a spatial helix or propagation speed. This model does not simulate diffuse light, real polarizer leakage, wavelength-dependent retardance or material imperfections.
-- Circular polarization requires equal magnitudes and a phase lag of ±90° modulo 360°. A half-wave plate adds 180° phase difference and changes the direction of linear polarization.
+- Crossed three-element configuration: I0/2 × cos²(phi) × sin²(phi). The maximum is I0/8 when phi = 45° modulo 90°. The 45° and 135° axes are perpendicular and yield the same maximum. Adding the middle polarizer creates no energy.
+- Intensity readouts show one decimal place in percent. Near extinction or a maximum, a second digit distinguishes the closest 1° slider steps from the exact limit.
+- Lossless monochromatic wave plate, fast x and slow y, at one observation point. With time factor exp(−iωt), the Jones vector is (cos α, sin α exp(iδ)). The real field has Ex = cos α cos(ωt) and Ey = sin α cos(ωt − δ). The slow component is delayed by δ = 2π (ny − nx)L/λ₀ radians, where λ₀ is the vacuum wavelength. The slider uses degrees. The diagram shows a transverse field trajectory, with no spatial helix or propagation speed.
+- For normalized complex amplitudes Ax and Ay, S3 = 2 Im(conj(Ax) Ay) = sin(2α) sin δ. No left/right handedness labels are assumed. Linear states have S3 = 0. Circular states require equal component magnitudes and quadrature (δ = ±90° modulo 360°). Other pure states are elliptical. The classifier uses 1e−12 for floating-point roundoff.
+- A half-wave plate maps a linear input angle α to −α modulo 180°. Axial inputs retain their orientation. The ideal model omits scattering, leakage, dispersion and imperfections.
 
 ## Reproducible tests
 
 Use Node.js 22+ and Microsoft Edge on Windows (or compatible Chromium by setting EDGE_PATH). No npm install needed. Run:
 
-    node test.mjs
+    node test.mjs --review
 
-This launches a hidden browser with a temporary profile inside this project and removes it afterward. Checks cover formula reference points, Stokes norm, polarization classification, live UI, language toggle, full six-question tutorial, responsive mobile layout, browser exceptions and external resource requests.
+Review mode runs the original 33 checks followed by the local regression suite in ultra-test.mjs. It uses a hidden browser, blocks external web requests, and keeps screenshots inside the temporary project profile removed after testing. Running without --review writes six PNG files into demo/ and can overwrite existing captures.
 
-Test run: **LIGHTLAB_PASS 33 checks** (Edge headless, Node 24.24.0, 2026-12-26). The demo images and short video are delivered separately. Tests did not attempt a real mouse/touch device or a non-Chromium browser.
+Original test run: **LIGHTLAB_PASS 33 checks** (Edge headless, Node 24.24.0, 2026-12-26). The revised build also passes **33 original + 44 new regression checks**, independently rerun with a local isolated Edge profile. Tests did not attempt a real touch device, screen reader, or non-Chromium browser.
+
+## Revision note (December 27, Beijing time)
+
+The initial submitted demonstration and screenshots record the first build. The revised live application preserves the same experiments and prediction sequence, but uses a consistent slow-axis phase-delay sign, distinguishes near-circular/near-linear elliptical states and near-extinction intensity, and improves keyboard and progress behavior. The original video has not been changed; the updated equations and labels in the live app are authoritative.
 
 ## Directory
 
 - index.html — complete standalone application; all JS, CSS, translations and original SVG graphics included.
 - test.mjs — deterministic formula and hidden-browser interaction tests.
+- ultra-test.mjs — additional optics, keyboard, accessibility and narrow-screen checks for review mode.
 - Demo video — a 38-second silent captioned demonstration assembled from 48 actual browser-rendered interaction frames, delivered separately.
 - make-demo.mjs — optional reproducible hidden-browser demo capture script.
 
