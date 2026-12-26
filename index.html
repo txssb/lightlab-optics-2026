@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline interactive optics bench for polarization and birefringence, with evidence-based prediction exercises.">
+<title>LightLab — Interactive Optics</title>
+<style>
+:root{color-scheme:dark;--bg:#09121e;--panel:#101e2c;--panel2:#142638;--line:#253d51;--text:#eff5fa;--sub:#a4b7c9;--cyan:#79e3e5;--amber:#ffc66d;--violet:#a9a6ff;--green:#92e6bc;--red:#ff9c9a;--shadow:0 18px 48px #0003;font-family:Inter,Segoe UI,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -10%,#18374b 0,transparent 45%),var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#172a3b;border-radius:10px;padding:10px 14px;transition:background .15s,border-color .15s}button:hover{border-color:var(--cyan);background:#203c4d}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{cursor:default;opacity:.55}button[aria-pressed=true],button[aria-selected=true]{border-color:var(--cyan);background:#1d444c;color:#e9fcff}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,4.6vw,3.65rem);line-height:1.02;letter-spacing:-.055em;font-weight:750}h2{font-size:1.3rem;letter-spacing:-.025em}h3{font-size:1rem;font-weight:680}.wrap{width:min(1400px,calc(100% - 44px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:1.32rem;font-weight:750;letter-spacing:-.045em}.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#27505b;border:1px solid #4b7d87}.logo svg{width:27px;height:27px}.tag{font-size:.7rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase;color:var(--cyan)}.muted{color:var(--sub)}.top-right{display:flex;align-items:center;gap:12px}.status{font-size:.76rem;color:var(--sub);display:flex;gap:7px;align-items:center}.status:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #92e6bc77}.language{padding:8px 12px;font-size:.85rem}.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:35px 0 24px;gap:20px}.hero p{color:var(--sub);max-width:650px;margin-top:12px;line-height:1.55;font-size:.98rem}.hero-pill{background:#162b3b;border:1px solid var(--line);border-radius:12px;flex-shrink:0;padding:14px 18px;min-width:176px}.hero-pill strong{display:block;font-size:1.5rem;color:var(--cyan);font-variant-numeric:tabular-nums}.hero-pill span{font-size:.8rem;color:var(--sub)}.tabs{display:flex;gap:8px;margin-bottom:17px}.tabs button{flex:1;max-width:275px;text-align:left;background:#112536;padding:13px 17px;display:flex;align-items:center;gap:10px}.tabs .n{font-family:ui-monospace,monospace;font-size:.76rem;color:var(--cyan);font-weight:bold}.dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(295px,.85fr);gap:16px;align-items:start}.panel{background:linear-gradient(140deg,#132535,#0e1b29 60%);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head .tag{margin-bottom:5px}.pill{padding:5px 10px;border-radius:999px;border:1px solid #31586b;color:var(--cyan);font-size:.75rem;white-space:nowrap;font-weight:650}.bench{padding:10px 14px 0}.bench svg{display:block;width:100%;height:auto;max-height:310px}.mode-group{display:flex;flex-wrap:wrap;gap:7px;padding:0 20px 16px}.mode-group button{font-size:.8rem;padding:7px 11px}.controls{display:grid;grid-template-columns:1fr 1fr;padding:14px 20px 19px;gap:20px;border-top:1px solid var(--line);background:#0c1926aa}.control{min-width:0}.control[hidden]{display:none!important}.control label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--sub);margin-bottom:9px}.control output{font-family:ui-monospace,monospace;font-size:.94rem;color:var(--text);font-weight:650}.control input[type=range]{width:100%;margin:0;accent-color:var(--cyan);height:17px}.control small{display:flex;justify-content:space-between;color:#8299ac;font-size:.72rem;margin-top:4px}.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}.meter{background:#142637;padding:15px 18px;min-height:90px}.meter .label{font-size:.72rem;color:var(--sub);line-height:1.3}.meter strong{display:block;margin-top:5px;font-size:clamp(1.05rem,2vw,1.55rem);font-weight:750;color:var(--cyan);font-family:ui-monospace,monospace;letter-spacing:-.05em}.meter span{font-size:.73rem;color:var(--sub)}.side{display:grid;gap:16px}.chartarea{padding:13px 13px 8px}.chartarea svg{display:block;width:100%;height:auto}.formula{padding:15px 18px 18px;border-top:1px solid var(--line)}.formula math,.formula code{font-family:ui-monospace,monospace;font-size:.95rem;color:var(--amber)}.formula p{margin-top:9px;color:var(--sub);font-size:.81rem;line-height:1.5}.insight{padding:19px 20px}.insight h3{display:flex;gap:9px;align-items:center;margin:7px 0 12px}.insight p{color:var(--sub);font-size:.85rem;line-height:1.6}.spark{color:var(--amber);font-size:1.1rem}.insight .callout{margin-top:13px;padding:13px;background:#203747;border-left:3px solid var(--amber);border-radius:6px;color:#f4f2e8;font-size:.82rem;line-height:1.5}.bottom-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(295px,.85fr);gap:16px;margin:16px 0 32px}.lesson{padding:18px 21px 20px}.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 17px}.step{width:37px;height:34px;padding:0;border-radius:8px;font-size:.85rem;font-family:ui-monospace,monospace}.step.done{border-color:#457e66;color:var(--green);background:#1b3734}.step.active{outline:2px solid var(--cyan);outline-offset:2px}.lesson h3{margin-bottom:8px;font-size:1.12rem}.question{font-size:.9rem;line-height:1.55;color:#d5e0e9;min-height:44px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.choices button{min-height:51px;font-size:.88rem;line-height:1.3;padding:8px}.choices button.correct{border-color:var(--green);color:var(--green);background:#193a36}.choices button.wrong{border-color:var(--red);color:var(--red)}.feedback{line-height:1.5;font-size:.86rem;color:var(--sub);padding:12px;background:#0a1824;border-radius:8px;min-height:48px}.feedback.good{border-left:3px solid var(--green);color:#c9f5de}.feedback.bad{border-left:3px solid var(--amber);color:#f9e1bc}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.actions .primary{color:#061c21;background:var(--cyan);font-weight:720;border-color:var(--cyan)}.actions .primary:hover{background:#a4f7fa}.concepts{padding:19px 20px}.concepts h3{margin-bottom:12px}.concepts dl{margin:8px 0 0;display:grid;gap:12px}.concepts dt{font-weight:700;color:var(--cyan);font-size:.85rem}.concepts dd{margin:3px 0 0;color:var(--sub);font-size:.8rem;line-height:1.5}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:19px 0 25px;font-size:.74rem;color:#8ca1b5}.footer span:last-child{color:var(--cyan)}.svgLabel{font-family:Segoe UI,sans-serif;font-size:12px;fill:#b8c9d8}.svgTitle{font-family:Segoe UI,sans-serif;font-size:12px;fill:#eaf4ff;font-weight:650}.svgTiny{font-family:Segoe UI,sans-serif;font-size:10.5px;fill:#94acbf}.svgValue{font-family:Consolas,monospace;font-size:13px;fill:#79e3e5;font-weight:700}.axisGrid{stroke:#294456;stroke-width:1}.svg-mono{font-family:Consolas,monospace}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:950px){.dashboard,.bottom-grid{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.hero-pill{display:none}}@media(max-width:640px){.wrap{width:calc(100% - 24px)}.top{padding:17px 0}.status{display:none}.hero{padding:24px 0 19px}.hero p{font-size:.88rem}.tabs{gap:6px}.tabs button{font-size:.79rem;padding:9px 8px;gap:5px}.side{grid-template-columns:1fr}.controls{grid-template-columns:1fr;gap:14px}.panel-head{padding:15px 14px}.bench{padding:7px 6px 0}.mode-group{padding:0 12px 12px}.meter{padding:11px 9px;min-height:77px}.meter span{font-size:.64rem}.lesson{padding:15px 14px}.choices{grid-template-columns:1fr}.choices button{min-height:42px}.footer{font-size:.7rem}.pill{font-size:.66rem}.tag{font-size:.63rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body{color:#111;background:white}.panel{box-shadow:none}.top,.tabs,.actions{display:none}.wrap{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 16c5-12 8 12 13 0s8 12 13 0" stroke="#8aefef" stroke-width="2.8" stroke-linecap="round"/><path d="M5 7v18M27 7v18" stroke="#a0d0d4" stroke-width="1" opacity=".6"/></svg></div>LightLab <span class="tag" data-t="subtitle">OPTICS</span></div>
+<div class="top-right"><span class="status" data-t="local">Offline · no data uploaded</span><button id="lang" class="language" aria-label="Switch to Chinese">中文</button></div>
+</header>
+<section class="hero"><div><div class="tag" data-t="heroTag">EXPERIMENT 01 / LIGHT &amp; MATTER</div><h1 data-t="headline">See light change.</h1><p data-t="intro">Turn polarizers, predict the signal, then follow the evidence. Build intuition for Malus's law and birefringence on a virtual optics bench.</p></div><div class="hero-pill"><strong id="progressTop">0 / 6</strong><span data-t="completed">predictions explained</span></div></section>
+<nav class="tabs" aria-label="Experiments">
+<button id="tab-malus" aria-selected="true" data-mode="malus"><span class="n">01</span><span data-t="malus">Malus's law</span></button>
+<button id="tab-three" aria-selected="false" data-mode="three"><span class="n">02</span><span data-t="three">Three polarizers</span></button>
+<button id="tab-wave" aria-selected="false" data-mode="wave"><span class="n">03</span><span data-t="wave">Wave plate</span></button>
+</nav>
+<main>
+<div class="dashboard">
+<section class="panel" aria-labelledby="bench-title">
+<div class="panel-head"><div><div class="tag" data-t="benchTag">LIVE OPTICS BENCH</div><h2 id="bench-title">Polarizer &amp; analyzer</h2></div><span class="pill" id="modeBadge">LINEAR</span></div>
+<div class="bench"><svg id="benchSvg" viewBox="0 0 760 300" role="img" aria-label="Optics bench illustrating polarizers and intensity"></svg></div>
+<div class="mode-group" id="presets"></div>
+<div class="controls">
+<div class="control" id="control-a"><label for="angle"><span id="label-a">Analyzer angle</span><output id="angleOut" for="angle">45°</output></label><input id="angle" type="range" min="0" max="180" step="1" value="45"><small><span id="amin">0°</span><span id="amax">180°</span></small></div>
+<div class="control" id="control-b" hidden><label for="secondary"><span id="label-b">Retardance</span><output id="secondaryOut" for="secondary">90°</output></label><input id="secondary" type="range" min="0" max="360" step="1" value="90"><small><span>0°</span><span>360°</span></small></div>
+<div class="control" id="control-play" hidden><label><span data-t="motion">Field animation</span></label><button id="play" aria-pressed="true" data-t="pause">Pause animation</button></div>
+</div>
+<div class="readout" aria-live="polite">
+<div class="meter"><span class="label" id="m1Label">Relative angle</span><strong id="m1">45°</strong><span id="m1Hint">between axes</span></div>
+<div class="meter"><span class="label" id="m2Label">Transmission</span><strong id="m2">50.0%</strong><span id="m2Hint">of polarized input</span></div>
+<div class="meter"><span class="label" id="m3Label">Detector intensity</span><strong id="m3">25.0%</strong><span id="m3Hint">of source I₀</span></div>
+</div></section>
+<aside class="side">
+<section class="panel" aria-labelledby="chart-title"><div class="panel-head"><div><div class="tag" data-t="chartTag">MEASURED RESPONSE</div><h2 id="chart-title">Transmission curve</h2></div><span class="pill" id="chartBadge">I / I₀</span></div><div class="chartarea"><svg id="chart" viewBox="0 0 360 235" role="img" aria-label="Intensity versus angle graph"></svg></div><div class="formula"><code id="formula">I = ½ I₀ cos² θ</code><p id="formulaText">The first ideal polarizer transmits half an unpolarized beam. The analyzer transmits cos² θ of that polarized intensity.</p></div></section>
+<section class="panel insight"><div class="tag" data-t="insightTag">WHAT'S HAPPENING?</div><h3><span class="spark">✦</span><span id="insightTitle">Projection, not absorption alone</span></h3><p id="insightBody">The analyzer selects the electric field component along its transmission axis. Intensity depends on the square of that component.</p><div class="callout" id="insightCallout">Try 90°. Crossed polarizers extinguish ideal transmitted light.</div></section>
+</aside>
+</div>
+<div class="bottom-grid">
+<section class="panel lesson" aria-labelledby="lessonTitle"><div class="lesson-head"><div><div class="tag" data-t="lessonTag">PREDICT → OBSERVE → EXPLAIN</div><h2 id="lessonTitle" data-t="lesson">Six guided challenges</h2></div><div class="pill" id="scorePill">0 / 6</div></div>
+<div class="steps" id="steps" aria-label="Challenge steps"></div>
+<h3 id="stepTitle"></h3><p id="question" class="question"></p>
+<div id="choices" class="choices"></div>
+<div class="feedback" id="feedback" role="status" data-t="feedback">Choose a prediction first. Then check the evidence on the bench.</div>
+<div class="actions"><button id="apply" data-t="apply">Set up this experiment</button><button id="next" class="primary" data-t="next">Next challenge →</button></div></section>
+<section class="panel concepts"><div class="tag" data-t="conceptTag">FIELD NOTES</div><h3 data-t="conceptTitle">The three ideas to remember</h3><dl id="notes"></dl></section>
+</div>
+</main>
+<footer class="footer"><span data-t="footer">LightLab · Ideal optical elements · Linear lossless model · No network required</span><span data-t="created">Original educational prototype · Built with ChatGPT assistance</span></footer>
+</div>
+<script>
+"use strict";
+const RAD = Math.PI / 180;
+const clamp = (x, a, b) => Math.min(b, Math.max(a,x));
+const malus = (theta) => Math.cos(theta*RAD)**2;
+const twoIntensity = (theta) => 0.5 * malus(theta);
+const threeIntensity = (phi, theta=90) => 0.5 * malus(phi) * malus(theta-phi);
+function stokes(alpha,delta) {
+  const a=alpha*RAD,d=delta*RAD;
+  return {s1:Math.cos(2*a),s2:Math.sin(2*a)*Math.cos(d),s3:Math.sin(2*a)*Math.sin(d)};
+}
+function field(alpha, delta, phase){
+  const a=alpha*RAD,d=delta*RAD;
+  return [Math.cos(a)*Math.cos(phase),Math.sin(a)*Math.cos(phase+d)];
+}
+const pct = x => (100*(Math.abs(x)<1e-10?0:x)).toFixed(1)+"%";
+function waveKind(a,d){
+ const s=stokes(a,d); 
+ if(Math.abs(s.s3)<0.012)return "linear";
+ if(Math.abs(s.s3)>0.988)return "circular";
+ return "elliptical";
+}
+const T={
+ en:{
+ subtitle:"OPTICS",local:"Offline · no data uploaded",heroTag:"EXPERIMENT / LIGHT & MATTER",headline:"See light change.",intro:"Turn polarizers, predict the signal, then follow the evidence. Build intuition for Malus's law and birefringence on a virtual optics bench.",completed:"predictions explained",malus:"Malus's law",three:"Three polarizers",wave:"Wave plate",benchTag:"LIVE OPTICS BENCH",chartTag:"MEASURED RESPONSE",insightTag:"WHAT'S HAPPENING?",lessonTag:"PREDICT → OBSERVE → EXPLAIN",lesson:"Six guided challenges",feedback:"Choose a prediction first. Then check the evidence on the bench.",apply:"Set up this experiment",next:"Next challenge →",finish:"Start again ↻",conceptTag:"FIELD NOTES",conceptTitle:"The three ideas to remember",footer:"LightLab · Ideal optical elements · Lossless wave plate · No network required",created:"Original educational prototype · Built with ChatGPT assistance",motion:"Field animation",pause:"Pause animation",resume:"Play animation",
+ angle:"Analyzer angle θ",middle:"Middle polarizer φ",alpha:"Input axis α to fast axis",delta:"Retardance δ",source:"Unpolarized",p1:"Polarizer",analyzer:"Analyzer",middleP:"Middle polarizer",detector:"Detector",plate:"Wave plate",input:"Linear input",out:"Output field",beam:"Light direction",fast:"Fast axis",crossed:"Crossed axes",compare:"Without middle",withMiddle:"With middle",aligned:"Aligned",fourty:"45°",quarter:"Quarter-wave",half:"Half-wave",zero:"No retardance",lin:"LINEAR",cir:"CIRCULAR",ell:"ELLIPTICAL",
+ benchMalus:"Polarizer & analyzer",benchThree:"Crossed polarizers + middle",benchWave:"Birefringent wave plate",chartMalus:"Transmission curve",chartThree:"Transmission vs. φ",chartWave:"Electric field trajectory",axisAngle:"Angle (degrees)",angleShort:"Angle",intensity:"I / I₀",angleRel:"Relative angle",between:"between axes",transmission:"Transmission",ofPolarized:"of polarized input",detIntensity:"Detector intensity",ofSource:"of source I₀",midAngle:"Middle angle",fromFirst:"from first axis",noMid:"Two polarizers",withMid:"Three polarizers",phase:"Phase delay",slowLag:"between eigenaxes",state:"Polarization state",ideal:"ideal plate",total:"Total intensity",unchanged:"unchanged by plate",
+ fMalus:"I = ½ I₀ cos² θ",fThree:"I = ½ I₀ cos² φ sin² φ",fWave:"δ = 2π Δn L / λ",
+ fmText:"The first ideal polarizer transmits half an unpolarized beam. The analyzer transmits cos² θ of that polarized intensity.",ftText:"The first and last axes are crossed (0° and 90°). The middle axis causes two successive projections. The maximum is I₀/8 at φ = 45° (or the equivalent 135° axis).",fwText:"A wave plate introduces a phase difference between orthogonal field components. Its ideal lossless transmission preserves total intensity; the traced polarization shape changes.",iMalus:"Projection, not just blocking",bMalus:"The analyzer selects the electric field component along its transmission axis. Intensity depends on the square of that component.",cMalus:"Try 90°. Crossed polarizers extinguish ideal transmitted light.",iThree:"Adding a filter can let more light through",bThree:"The intermediate polarizer creates a new polarization direction. Some light can then pass the final analyzer even though the first and last axes are crossed.",cThree:"Compare 0°, 45°, and 90°. 45° transmits 12.5% of I₀, versus 0% without that middle element.",iWave:"Two components, one phase difference",bWave:"Different refractive indices along fast and slow axes give different phase velocities. The wave plate changes the relative phase rather than filtering amplitude.",cWave:"Set α = 45° and δ = 90°. Equal amplitudes with a quarter-cycle delay form circular polarization; δ = 180° produces a rotated linear state.",
+ nMalus:[["Polarization axis","The direction of the transverse electric-field oscillation, not the direction light travels."],["Malus's law","For linearly polarized incident light, I_out = I_in cos² θ."],["First polarizer","For ideal unpolarized input, the first polarizer reduces intensity to I₀/2."]],
+ nThree:[["Crossed polarizers","Perpendicular transmission axes give zero ideal transmission."],["Sequential projection","Multiply each relative-axis cos² transmission. Do not use the angle between first and last only."],["Why 45°?","The factors cos² φ and sin² φ balance. Their product is largest at 45°."]],
+ nWave:[["Birefringence","A material has two refractive indices for orthogonal eigenpolarizations."],["Fast / slow axes","The faster component has the smaller refractive index. The delay is δ = 2π Δn L / λ."],["Quarter- & half-wave plates","A quarter-wave plate can convert linear to circular at 45°. A half-wave plate changes the orientation of linear polarization."]],
+ correct:"Correct.",retry:"Not quite. Compare the two components on the bench and retry.",completedMsg:"All six predictions explained. You can explore any setup or repeat the challenges.",first:"Source I₀",afterFirst:"After first",output:"Output",axisX:"Fast axis (x)",axisY:"Slow axis (y)",instant:"Instantaneous E",model:"Ideal, monochromatic model",linear:"Linear",circular:"Circular",elliptical:"Elliptical",
+ steps:[
+ ["01 / Aligned axes","An unpolarized source of intensity I₀ passes an ideal first polarizer and a second polarizer aligned at 0°. What reaches the detector?",["0%","50%","100%"],1,"The first polarizer passes half of I₀. The aligned analyzer transmits all of the already-polarized light. I = I₀/2."],
+ ["02 / Rotate to 45°","After the first ideal polarizer, the analyzer is 45° away. What fraction of the original unpolarized source reaches the detector?",["12.5%","25%","50%"],1,"cos² 45° = 1/2. Multiply by the first polarizer's 1/2 transmission: I = I₀/4."],
+ ["03 / Crossed axes","Turn the analyzer to 90° relative to the first axis. What is the ideal detector intensity?",["0%","25%","50%"],0,"cos² 90° = 0. The electric field is perpendicular to the analyzer's transmission axis."],
+ ["04 / Insert a middle polarizer","The first and last axes stay crossed. Insert a polarizer at 45°. What fraction of I₀ is transmitted?",["0%","12.5%","25%"],1,"Each successive angle is 45°. I = (I₀/2) × (1/2) × (1/2) = I₀/8, or 12.5%."],
+ ["05 / Quarter-wave plate","Linear input at 45° to a lossless quarter-wave plate has equal field components. They acquire a 90° phase difference. What is the output polarization?",["Linear","Circular","Unpolarized"],1,"Equal orthogonal amplitudes in quadrature trace a circle. This is still fully polarized and the plate preserves intensity."],
+ ["06 / Half-wave plate","The same 45° linear input passes a half-wave plate instead. What shape does the electric-field tip trace?",["Circular","Elliptical","Linear"],2,"A 180° delay changes the sign of one component. Both vary together (opposite sign), tracing a straight line rotated relative to the input."]]
+ },
+ zh:{
+ subtitle:"光学实验",local:"完全离线 · 不上传数据",heroTag:"实验 / 光与物质",headline:"让光的变化看得见。",intro:"转动偏振片，先做预测，再观察实验结果。用可交互的光学台理解马吕斯定律与双折射。",completed:"已理解的预测题",malus:"马吕斯定律",three:"三片偏振片",wave:"波晶片",benchTag:"实时光学实验台",chartTag:"测量曲线",insightTag:"为什么会这样？",lessonTag:"预测 → 观察 → 解释",lesson:"六步引导式挑战",feedback:"先选择一个预测，再根据实验台上的证据验证。",apply:"布置本题实验",next:"下一题 →",finish:"重新挑战 ↻",conceptTag:"实验笔记",conceptTitle:"需要记住的三个概念",footer:"LightLab · 理想光学元件 · 无损耗波晶片模型 · 无需联网",created:"原创教学原型 · 由 ChatGPT 辅助开发",motion:"电场动画",pause:"暂停动画",resume:"播放动画",
+ angle:"检偏器角度 θ",middle:"中间偏振片角度 φ",alpha:"入射偏振方向与快轴夹角 α",delta:"相位延迟 δ",source:"自然光",p1:"起偏器",analyzer:"检偏器",middleP:"中间偏振片",detector:"探测器",plate:"波晶片",input:"线偏振入射",out:"出射电场",beam:"光传播方向",fast:"快轴",crossed:"正交偏振片",compare:"不加中间片",withMiddle:"加入中间片",aligned:"平行",fourty:"45°",quarter:"四分之一波片",half:"半波片",zero:"无相位延迟",lin:"线偏振",cir:"圆偏振",ell:"椭圆偏振",
+ benchMalus:"起偏器与检偏器",benchThree:"正交偏振片 + 中间片",benchWave:"双折射波晶片",chartMalus:"透射光强曲线",chartThree:"透射光强与 φ",chartWave:"电场矢量轨迹",axisAngle:"角度（度）",angleShort:"角度",intensity:"I / I₀",angleRel:"相对角度",between:"两偏振轴之间",transmission:"透过比例",ofPolarized:"相对于线偏振入射",detIntensity:"探测光强",ofSource:"相对于自然光 I₀",midAngle:"中间片角度",fromFirst:"相对于起偏轴",noMid:"两片透射光强",withMid:"三片透射光强",phase:"相位延迟",slowLag:"两本征分量之间",state:"偏振状态",ideal:"理想波片",total:"总光强",unchanged:"波晶片不改变光强",
+ fMalus:"I = ½ I₀ cos² θ",fThree:"I = ½ I₀ cos² φ sin² φ",fWave:"δ = 2π Δn L / λ",
+ fmText:"第一片理想偏振片让自然光透过一半；检偏器再使线偏振光的光强乘以 cos² θ。",ftText:"第一片与最后一片始终正交（0° 与 90°）。中间片带来两次连续投影，φ = 45° 或等效的 135° 时最大，I = I₀/8。",fwText:"波晶片让两个正交电场分量之间产生相位差。理想无损耗波片不改变总光强，却可以改变电场矢量轨迹。",iMalus:"投影，而不只是遮挡",bMalus:"检偏器选择沿其透光轴的电场分量。光强和电场振幅的平方成正比，所以出现 cos² 项。",cMalus:"试试 90°。理想的正交偏振片使透射光强为零。",iThree:"加一片，反而透过更多光",bThree:"中间偏振片产生新的偏振方向。因此即使首尾偏振片正交，经过中间片的光也能部分通过最后一片。",cThree:"比较 0°、45° 和 90°。45° 时透过 I₀ 的 12.5%，没有中间片时则为零。",iWave:"两个分量，一个相位差",bWave:"快轴和慢轴的折射率不同，沿两轴的偏振分量传播速度不同，波晶片改变两分量的相对相位。",cWave:"把 α 设为 45°，δ 设为 90°。等振幅正交分量相差四分之一周期，会形成圆偏振；δ = 180° 为旋转后的线偏振。",
+ nMalus:[["偏振方向","横向电场振动的方向，而不是光的传播方向。"],["马吕斯定律","线偏振光入射检偏器时，I_out = I_in cos² θ。"],["第一片偏振片","理想自然光经过起偏器后，光强变为 I₀/2。"]],
+ nThree:[["正交偏振片","两片透光轴垂直时，理想透射光强为零。"],["逐次投影","每经过一片，就乘以相对前一偏振方向的 cos²；不能只看首尾夹角。"],["为什么是 45°？","cos² φ 与 sin² φ 的乘积在两者相等时达到最大。"]],
+ nWave:[["双折射","介质对两个正交的本征偏振方向具有不同折射率。"],["快轴 / 慢轴","快轴折射率较小。相位延迟 δ = 2π Δn L / λ。"],["四分之一 / 半波片","四分之一波片在 45° 入射时可得到圆偏振；半波片可以旋转线偏振方向。"]],
+ correct:"答对了。",retry:"还差一点。观察实验台上的电场分量与光强，再试一次。",completedMsg:"六个预测题全部理解。可以自由探索，也可以重新挑战。",first:"自然光 I₀",afterFirst:"起偏后",output:"输出",axisX:"快轴 (x)",axisY:"慢轴 (y)",instant:"瞬时电场 E",model:"理想单色光模型",linear:"线偏振",circular:"圆偏振",elliptical:"椭圆偏振",
+ steps:[
+ ["01 / 透光轴平行","自然光光强为 I₀，经过理想起偏器和夹角 0° 的检偏器后，探测器光强占 I₀ 的多少？",["0%","50%","100%"],1,"第一片偏振片透过 I₀ 的一半。检偏器与起偏器平行，透过全部线偏振光。I = I₀/2。"],
+ ["02 / 转到 45°","第二片偏振片与第一片成 45°。探测器光强占原自然光 I₀ 的多少？",["12.5%","25%","50%"],1,"cos² 45° = 1/2，再乘起偏器的 1/2 透过比例，因此 I = I₀/4。"],
+ ["03 / 透光轴正交","转动检偏器，使它与起偏器夹角为 90°。理想情况下探测光强是多少？",["0%","25%","50%"],0,"cos² 90° = 0。线偏振电场与检偏器透光轴垂直。"],
+ ["04 / 加入中间偏振片","首尾偏振片保持正交，在中间加入与起偏轴夹角 45° 的一片。透射光强占 I₀ 的多少？",["0%","12.5%","25%"],1,"相邻两片夹角都是 45°。I = (I₀/2) × (1/2) × (1/2) = I₀/8，即 12.5%。"],
+ ["05 / 四分之一波片","与快轴成 45° 的线偏振光通过无损耗四分之一波片，两正交分量相位差为 90°。出射光是什么偏振态？",["线偏振","圆偏振","非偏振"],1,"等振幅的正交分量相位差 90°，电场端点描出圆，仍是完全偏振光且理想波片不降低光强。"],
+ ["06 / 半波片","同样的 45° 线偏振光改为通过半波片。出射电场端点描出什么轨迹？",["圆形","椭圆","直线"],2,"相位差 180° 使一个分量反号。两分量同步反向变化，端点描出相对于入射方向旋转后的直线。"]]
+ }
+};
+const ids = x=>document.getElementById(x);
+let lang="en",mode="malus",angle=45,secondary=90,step=0,answered=new Set(),selected=null,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,phase=0,lastTime=0,lastDraw=0;
+const tr=k=>T[lang][k];
+function setMode(m,a,delta){
+ mode=m; angle=a===undefined?(m==="malus"?45:m==="three"?45:45):a;
+ secondary=delta===undefined?90:delta; ids("angle").value=angle;ids("secondary").value=secondary;
+ update();
+}
+function lessonSetup(){
+ const setups=[["malus",0],["malus",45],["malus",90],["three",45],["wave",45,90],["wave",45,180]];
+ setMode(...setups[step]);
+}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
+function svgText(x,y,s,cls="svgLabel",anchor="middle"){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+esc(s)+'</text>'}
+function beamPath(x1,x2,y,intensity,color="#79e3e5"){
+ if(intensity<1e-9)return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="#2a4150" stroke-width="2" stroke-dasharray="4 8"/>';
+ let o=.25+.75*Math.sqrt(intensity),w=2+10*Math.sqrt(intensity);
+ return '<path d="M'+x1+' '+y+'H'+x2+'" stroke="'+color+'" stroke-width="'+(w+12)+'" opacity="'+(.07*o)+'" stroke-linecap="round"/><path d="M'+x1+' '+y+'H'+x2+'" stroke="'+color+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round"/>';
+}
+function polarizer(x,y,theta,label,value,index){
+ let r=theta*RAD,dx=Math.sin(r)*42,dy=-Math.cos(r)*42;
+ let lines="";
+ for(let i=-3;i<=3;i++) {let offset=i*11;lines+='<line x1="'+(x+offset)+'" y1="'+(y-45)+'" x2="'+(x+offset)+'" y2="'+(y+45)+'" stroke="#64d3da" stroke-width="1.1" opacity=".32" clip-path="url(#disc'+index+')" transform="rotate('+theta+' '+x+' '+y+')"/>'}
+ return '<defs><clipPath id="disc'+index+'"><circle cx="'+x+'" cy="'+y+'" r="45"/></clipPath></defs><circle cx="'+x+'" cy="'+y+'" r="55" stroke="#36566c" stroke-width="1.2" fill="#142b3c"/><circle cx="'+x+'" cy="'+y+'" r="45" fill="#22505e" stroke="#69c8ce" stroke-width="2"/>'+lines+'<line x1="'+(x-dx)+'" y1="'+(y-dy)+'" x2="'+(x+dx)+'" y2="'+(y+dy)+'" stroke="#b9f7f3" stroke-width="3.8" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#e5ffff"/>'+svgText(x,y-74,label,"svgTitle")+svgText(x,y+76,value,"svgValue");
+}
+function detector(x,y,i,label){
+ let lit=i>1e-8;
+ return '<rect x="'+(x-32)+'" y="'+(y-43)+'" width="64" height="86" rx="10" fill="#182d3a" stroke="#4c687b"/><rect x="'+(x-21)+'" y="'+(y-31)+'" width="42" height="62" rx="5" fill="'+(lit?"#5de0b2":"#263847")+'" opacity="'+(lit?.28+.72*Math.sqrt(i):1)+'"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(lit?"#ccffe4":"#344957")+'"/>'+svgText(x,y-74,label,"svgTitle")+svgText(x,y+76,pct(i),"svgValue")
+}
+function bench(){
+ const x0=67,y=147;let s='<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#284254" stroke-width="1" opacity=".45"/></pattern><radialGradient id="light"><stop stop-color="#fff6bb"/><stop offset="1" stop-color="#edb567"/></radialGradient></defs><rect x="5" y="5" width="750" height="290" rx="13" fill="#0b1926" stroke="#294557"/><rect x="5" y="5" width="750" height="290" rx="13" fill="url(#grid)"/>';
+ if(mode!=="wave"){
+ let v=mode==="malus"?twoIntensity(angle):threeIntensity(angle);
+ s+=beamPath(88,mode==="three"?190:245,y,1,"#ffc66d");
+ if(mode==="malus"){s+=beamPath(245,470,y,.5)+beamPath(470,666,y,v);s+=polarizer(245,y,0,tr("p1"),"0°",1)+polarizer(470,y,angle,tr("analyzer"),angle+"°",2)}
+ else{s+=beamPath(190,372,y,.5)+beamPath(372,545,y,.5*malus(angle))+beamPath(545,685,y,v);s+=polarizer(190,y,0,tr("p1"),"0°",1)+polarizer(372,y,angle,tr("middleP"),angle+"°",2)+polarizer(545,y,90,tr("analyzer"),"90°",3)}
+ s+='<circle cx="'+x0+'" cy="'+y+'" r="22" fill="#d29738" opacity=".3"/><circle cx="'+x0+'" cy="'+y+'" r="13" fill="url(#light)"/><path d="M67 113V104M67 190V181M33 147H24M110 147H101M43 123L35 115M91 171L99 179M43 171L35 179M91 123L99 115" stroke="#ffcf7b" stroke-width="2.3" stroke-linecap="round"/>'+svgText(67,y-74,tr("source"),"svgTitle")+svgText(67,y+76,"100%","svgValue");
+ s+=detector(mode==="three"?685:666,y,v,tr("detector")); 
+ }else{
+ s+=beamPath(135,356,y,1,"#ffc66d")+beamPath(356,623,y,1);
+ s+=polarizer(110,y,90-angle,tr("input"),angle+"°",1);
+ s+='<rect x="315" y="91" width="83" height="112" rx="8" fill="#403d69" stroke="#a9a6ff" stroke-width="2"/><path d="M328 100V194M341 100V194M354 100V194M367 100V194M380 100V194" stroke="#b4baff" opacity=".35"/><path d="M325 147H389" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'+svgText(356,y-74,tr("plate"),"svgTitle")+svgText(356,y+76,"δ "+secondary+"°","svgValue");
+ // Coordinates expressed in x/y fast/slow axes
+ const cx=635,cy=y,rr=42;let poly="";
+ for(let i=0;i<=80;i++){const p=field(angle,secondary,i/80*2*Math.PI);poly+=(i?"L":"M")+(cx+p[0]*rr).toFixed(2)+" "+(cy-p[1]*rr).toFixed(2)}
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="55" fill="#172f41" stroke="#52748b"/><path d="M'+(cx-48)+' '+cy+'H'+(cx+48)+' M'+cx+' '+(cy-48)+'V'+(cy+48)+'" stroke="#4b687b" stroke-dasharray="3 3"/><path d="'+poly+'" fill="none" stroke="#a9a6ff" stroke-width="3"/>'+svgText(cx,y-74,tr("out"),"svgTitle")+svgText(cx,y+76,tr(waveKind(angle,secondary)),"svgValue");
+ }
+ s+='<path d="M27 264H732l-11-6m11 6-11 6" stroke="#426479" stroke-width="1.5" fill="none"/>'+svgText(380,283,tr("beam"),"svgTiny");
+ ids("benchSvg").innerHTML=s;
+ if(mode!=="wave")ids("benchSvg").setAttribute("aria-label",tr("benchTag")+" "+pct(mode==="malus"?twoIntensity(angle):threeIntensity(angle)));
+ else ids("benchSvg").setAttribute("aria-label",tr("out")+": "+tr(waveKind(angle,secondary)));
+}
+function graph(){
+ let s='<rect width="360" height="235" rx="8" fill="#0c1a27"/>';
+ if(mode==="wave"){
+ const cx=180,cy=109,R=73;let poly="";
+ for(let i=0;i<=160;i++){const p=field(angle,secondary,i/160*Math.PI*2);poly+=(i?"L":"M")+(cx+R*p[0]).toFixed(3)+" "+(cy-R*p[1]).toFixed(3)}
+ for(let d=-60;d<=60;d+=30){s+='<path d="M'+(cx+d)+' '+(cy-85)+'V'+(cy+85)+' M'+(cx-85)+' '+(cy+d)+'H'+(cx+85)+'" stroke="#2a4456" stroke-width="1"/>'}
+ s+='<path d="M'+(cx-90)+' '+cy+'H'+(cx+90)+' M'+cx+' '+(cy-90)+'V'+(cy+90)+'" stroke="#7695aa" stroke-width="1.3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#4b6477" stroke-dasharray="4 4"/><path d="'+poly+'" fill="none" stroke="#a9a6ff" stroke-width="3.5" stroke-linecap="round"/><line id="fieldArrow" x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+cy+'" stroke="#79e3e5" stroke-width="3.5" stroke-linecap="round"/><circle id="fieldTip" cx="'+cx+'" cy="'+cy+'" r="5" fill="#f6ffff"/>'+svgText(180,212,tr("axisX"),"svgTiny")+svgText(90,14,tr("axisY"),"svgTiny")+svgText(270,19,tr("instant"),"svgTiny");
+ }else{
+ const L=46,R=337,Y=190,top=17;
+ const xmax=mode==="malus"?180:180;
+ const yscale=mode==="malus"?.5:.125;
+ const v=mode==="malus"?twoIntensity:threeIntensity;
+ const X=x=>L+(R-L)*x/xmax;const H=y=>Y-(Y-top)*y/yscale;
+ for(let i=0;i<=4;i++){let y=yscale*i/4;let yy=H(y);s+='<path d="M'+L+' '+yy+'H'+R+'" class="axisGrid"/>'+svgText(40,yy+4,(y*100).toFixed(1).replace(/\.0$/,"")+"%","svgTiny","end")}
+ for(let x=0;x<=180;x+=45){let xx=X(x);s+='<path d="M'+xx+' '+top+'V'+Y+'" class="axisGrid"/>'+svgText(xx,Y+18,x+"°","svgTiny")}
+ let curve="";
+ for(let x=0;x<=xmax;x++){const xx=X(x).toFixed(2),yy=H(v(x)).toFixed(2);curve+=(x?"L":"M")+xx+" "+yy}
+ s+='<path d="'+curve+' L'+R+' '+Y+' H'+L+' Z" fill="#79e3e5" opacity=".10"/><path d="'+curve+'" fill="none" stroke="#79e3e5" stroke-width="3"/><path d="M'+X(angle)+' '+Y+'V'+H(v(angle))+'" stroke="#ffc66d" stroke-dasharray="4 4" stroke-width="1.5"/><circle cx="'+X(angle)+'" cy="'+H(v(angle))+'" r="6" fill="#ffc66d" stroke="#fff2cb" stroke-width="1.8"/>'+svgText(185,229,tr("axisAngle"),"svgTiny");
+ }
+ ids("chart").innerHTML=s;
+ ids("chart").setAttribute("aria-label",mode==="wave"?tr("chartWave")+" "+tr(waveKind(angle,secondary)):tr(mode==="malus"?"chartMalus":"chartThree")+" "+angle+"°");
+}
+function animate(t){
+ if(!lastTime)lastTime=t;
+ if(playing&&mode==="wave")phase+=Math.min(40,t-lastTime)*.004;
+ lastTime=t;
+ if(mode==="wave"&&t-lastDraw>24){
+  const p=field(angle,secondary,phase),x=180+73*p[0],y=109-73*p[1];
+  if(ids("fieldArrow")){ids("fieldArrow").setAttribute("x2",x);ids("fieldArrow").setAttribute("y2",y);ids("fieldTip").setAttribute("cx",x);ids("fieldTip").setAttribute("cy",y)}
+  lastDraw=t;
+ }
+ requestAnimationFrame(animate);
+}
+function setMeter(i,l,val,h){ids("m"+i+"Label").textContent=tr(l);ids("m"+i).textContent=val;ids("m"+i+"Hint").textContent=tr(h)}
+function renderQuiz(){
+ ids("steps").innerHTML="";
+ for(let k=0;k<6;k++){let b=document.createElement("button");b.type="button";b.className="step"+(k===step?" active":"")+(answered.has(k)?" done":"");b.textContent=answered.has(k)?"✓":String(k+1);b.setAttribute("aria-label",(lang==="en"?"Challenge ":"挑战 ")+(k+1));if(k===step)b.setAttribute("aria-current","step");b.addEventListener("click",()=>{step=k;selected=null;renderQuiz();lessonSetup()});ids("steps").appendChild(b)}
+ const q=tr("steps")[step];ids("stepTitle").textContent=q[0];ids("question").textContent=q[1];ids("choices").innerHTML="";
+ q[2].forEach((choice,i)=>{let b=document.createElement("button");b.type="button";b.textContent=choice;b.className=(selected===i?(i===q[3]?"correct":"wrong"):"");b.setAttribute("aria-pressed",String(selected===i));b.addEventListener("click",()=>{selected=i;if(i===q[3])answered.add(step);lessonSetup();renderQuiz()});ids("choices").appendChild(b)});
+ const f=ids("feedback");f.className="feedback";
+ if(selected!==null){if(selected===q[3]){f.classList.add("good");f.textContent=tr("correct")+" "+q[4]}else{f.classList.add("bad");f.textContent=tr("retry")}}
+ else if(answered.size===6){f.classList.add("good");f.textContent=tr("completedMsg")}
+ else f.textContent=tr("feedback");
+ ids("scorePill").textContent=answered.size+" / 6";ids("progressTop").textContent=answered.size+" / 6";
+ ids("next").textContent=tr(step===5?"finish":"next");ids("next").disabled=step!==5&&!answered.has(step);
+}
+function update(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=tr(el.dataset.t)});
+ ids("lang").textContent=lang==="en"?"中文":"EN";ids("lang").setAttribute("aria-label",lang==="en"?"Switch to Chinese":"Switch to English");
+ for(const m of ["malus","three","wave"])ids("tab-"+m).setAttribute("aria-selected",String(m===mode));
+ ids("label-a").textContent=tr(mode==="malus"?"angle":mode==="three"?"middle":"alpha");ids("angleOut").textContent=angle+"°";ids("secondaryOut").textContent=secondary+"°";ids("angle").value=angle;ids("secondary").value=secondary;
+ ids("control-b").hidden=mode!=="wave";ids("control-play").hidden=mode!=="wave";ids("play").textContent=tr(playing?"pause":"resume");ids("play").setAttribute("aria-pressed",String(playing));
+ const cap=mode.charAt(0).toUpperCase()+mode.slice(1);
+ ids("bench-title").textContent=tr("bench"+cap);ids("chart-title").textContent=tr("chart"+cap);ids("chartBadge").textContent=mode==="wave"?"E(t)":tr("intensity");ids("formula").textContent=tr("f"+cap);ids("formulaText").textContent=tr(mode==="malus"?"fmText":mode==="three"?"ftText":"fwText");ids("insightTitle").textContent=tr("i"+cap);ids("insightBody").textContent=tr("b"+cap);ids("insightCallout").textContent=tr("c"+cap);
+ let ps=mode==="wave"?[["zero",45,0],["quarter",45,90],["half",45,180]]:[["aligned",0],["fourty",45],["crossed",90]];
+ ids("presets").innerHTML="";ps.forEach(p=>{let b=document.createElement("button");b.type="button";b.textContent=tr(p[0]);b.setAttribute("aria-pressed",String(angle===p[1]&&(mode!=="wave"||secondary===p[2])));b.addEventListener("click",()=>setMode(mode,p[1],p[2]));ids("presets").appendChild(b)});
+ if(mode==="malus"){
+  ids("modeBadge").textContent=tr("lin");
+  setMeter(1,"angleRel",angle+"°","between");setMeter(2,"transmission",pct(malus(angle)),"ofPolarized");setMeter(3,"detIntensity",pct(twoIntensity(angle)),"ofSource");
+ }else if(mode==="three"){
+  ids("modeBadge").textContent=tr("withMiddle");setMeter(1,"midAngle",angle+"°","fromFirst");setMeter(2,"noMid","0.0%","ofSource");setMeter(3,"withMid",pct(threeIntensity(angle)),"ofSource");
+ }else{
+  const kind=waveKind(angle,secondary);ids("modeBadge").textContent=tr(kind==="linear"?"lin":kind==="circular"?"cir":"ell");
+  setMeter(1,"phase",secondary+"°","slowLag");setMeter(2,"state",tr(kind),"ideal");setMeter(3,"total","100.0%","unchanged");
+ }
+ ids("notes").innerHTML=tr("n"+cap).map(n=>'<div><dt>'+esc(n[0])+'</dt><dd>'+esc(n[1])+'</dd></div>').join("");
+ bench();graph();renderQuiz();
+}
+ids("angle").addEventListener("input",e=>{angle=Number(e.target.value);update()});
+ids("secondary").addEventListener("input",e=>{secondary=Number(e.target.value);update()});
+ids("lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";update()});
+ids("play").addEventListener("click",()=>{playing=!playing;update()});
+document.querySelectorAll("[data-mode]").forEach(el=>el.addEventListener("click",()=>setMode(el.dataset.mode)));
+ids("apply").addEventListener("click",lessonSetup);
+ids("next").addEventListener("click",()=>{if(step===5){step=0;answered.clear()}else if(answered.has(step))step++;selected=null;lessonSetup()});
+update();requestAnimationFrame(animate);
+</script>
+</body></html>

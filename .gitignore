@@ -1,0 +1,8 @@
+# Disposable browser profiles and generated files
+.test-browser/
+.demo-browser/
+demo/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

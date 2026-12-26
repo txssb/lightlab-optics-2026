@@ -1,0 +1,34 @@
+PASS offline page loads
+PASS page title
+PASS aligned intensity
+PASS 45-degree intensity
+PASS crossed intensity
+PASS three-polarizer maximum at 45 degrees
+PASS three polarizers at zero angle
+PASS three polarizers at 90 degrees
+PASS 180-degree axis periodicity
+PASS quarter-wave circular Stokes
+PASS quarter-wave circular classification
+PASS half-wave linear classification
+PASS unequal amplitudes yield ellipse
+PASS half-wave flips orthogonal field
+PASS lossless fully polarized Stokes norm
+PASS default detector readout
+PASS three polarizer UI comparison
+PASS live slider updates intensity
+PASS wave plate UI result
+PASS retardation slider switches result
+PASS Chinese language switching
+PASS translated dynamic labels
+PASS wrong answer triggers feedback
+PASS guided correct answer
+PASS guided correct answer
+PASS guided correct answer
+PASS guided correct answer
+PASS guided correct answer
+PASS guided correct answer
+PASS six challenges completed
+PASS mobile layout no horizontal overflow
+PASS no browser runtime exceptions
+PASS no external network resource requests from application
+LIGHTLAB_PASS 33 checks
